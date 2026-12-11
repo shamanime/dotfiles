@@ -39,6 +39,8 @@ Package Control.user-ca-bundle
 /config/opencode/package-lock.json
 /config/herdr/.plugins.lock
 /config/herdr/session.json
+/config/herdr/session-snapshots/
+/config/herdr/herdr.sock.agent
 /config/yazi/flavors/
 /pi/agent/*
 !/pi/agent/keybindings.json

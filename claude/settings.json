@@ -10,7 +10,8 @@
   "enabledPlugins": {
     "vercel@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
-    "worktrunk@worktrunk": true
+    "worktrunk@worktrunk": true,
+    "simple-english@simple-english": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -31,6 +32,13 @@
         "repo": "supabase/agent-os"
       },
       "autoUpdate": true
+    },
+    "simple-english": {
+      "source": {
+        "source": "github",
+        "repo": "AminBlg/SimpleEnglish",
+        "ref": "v2.1.2"
+      }
     }
   }
 }

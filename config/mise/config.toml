@@ -8,6 +8,7 @@ idiomatic_version_file_enable_tools = ["node", "go"]
 auto_update = true
 
 [bootstrap.packages]
+"brew-cask:alfred" = "latest"
 "brew-cask:dash" = "latest"
 "brew-cask:devtoys" = "latest"
 "brew-cask:devutils" = "latest"
@@ -44,6 +45,7 @@ auto_update = true
 "brew:pinentry-mac" = "latest"
 "brew:renameutils" = "latest"
 "brew:ripgrep" = "latest"
+"brew:syncthing" = "latest"
 "brew:tree" = "latest"
 "brew:worktrunk" = "latest"
 "brew:wxwidgets" = "latest"
@@ -269,6 +271,41 @@ elif [ -e "$theme_dir" ]; then
 else
   git clone https://github.com/dracula/yazi.git "$theme_dir"
 fi
+"""
+
+[tasks.alfred-workflows]
+description = "Import missing Alfred workflows (Alfred and Gallery handle updates)"
+shell = "bash -c"
+run = """
+set -euo pipefail
+
+workflows=(
+  "de.chris-grieser.github https://alfred.app/workflows/chrisgrieser/gitfred/download/"
+  "com.vitorgalvao.alfred.axeprocesses https://alfred.app/workflows/vitor/axe-processes/download/"
+  "de.chris-grieser.homebrew https://alfred.app/workflows/chrisgrieser/homebrew-search/download/"
+  "com.folded-paper.menu-bar-search https://alfred.app/workflows/benziahamed/menu-bar-search/download/"
+  "snooze92.epoch.converter https://alfred.app/workflows/julienlehuen/epoch-converter/download/"
+)
+
+alfred_support="$HOME/Library/Application Support/Alfred"
+prefs="$(plutil -extract current raw "$alfred_support/prefs.json" 2>/dev/null || echo "$alfred_support/Alfred.alfredpreferences")"
+
+installed="$(for plist in "$prefs"/workflows/*/info.plist; do
+  [ -f "$plist" ] && /usr/libexec/PlistBuddy -c "Print :bundleid" "$plist" 2>/dev/null
+done)"
+
+tmp="$(mktemp -d)"
+for entry in "${workflows[@]}"; do
+  read -r bundle_id url <<<"$entry"
+  if grep -qxF "$bundle_id" <<<"$installed"; then
+    echo "skip $bundle_id"
+    continue
+  fi
+  file="$tmp/$bundle_id.alfredworkflow"
+  curl -fsSL -o "$file" "$url"
+  echo "import $bundle_id (confirm in Alfred)"
+  open "$file"
+done
 """
 
 [tasks.migrate-agent-settings]
