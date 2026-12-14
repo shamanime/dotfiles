@@ -10,6 +10,11 @@ if test -x /opt/homebrew/bin/brew
     /opt/homebrew/bin/brew shellenv | source
 end
 
+# Bitwarden SSH agent: ssh, git signing (ssh-keygen -Y sign) and ssh-add use it.
+if test -S ~/.bitwarden-ssh-agent.sock
+    set -gx SSH_AUTH_SOCK ~/.bitwarden-ssh-agent.sock
+end
+
 # >>> mise:activate >>> managed by mise — do not edit between markers
 if status is-interactive
     mise activate fish | source
