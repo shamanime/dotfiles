@@ -62,21 +62,6 @@
 [gpg]
   program = /opt/homebrew/bin/gpg
   format = ssh
-[gpg "ssh"]
-  program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
-[maintenance]
-	repo = /Users/jvenerando/.config/zsh-config/znap
-	repo = /Users/jvenerando/.config/zsh-config/mafredri/zsh-async
-	repo = /Users/jvenerando/.config/zsh-config/ohmyzsh/ohmyzsh
-	repo = /Users/jvenerando/.config/zsh-config/sorin-ionescu/prezto
-	repo = /Users/jvenerando/.config/zsh-config/zdharma-continuum/fast-syntax-highlighting
-	repo = /Users/jvenerando/.config/zsh-config/zsh-users/zsh-autosuggestions
-	repo = /Users/jvenerando/.config/zsh-config/zsh-users/zsh-history-substring-search
-	repo = /Users/jvenerando/.config/zsh-config/zsh-users/zsh-syntax-highlighting
-	repo = /Users/jvenerando/.config/zsh-config/marlonrichert/zsh-autocomplete
-	repo = /Users/jvenerando/.config/zsh-config/zsh-users/zsh-completions
-	repo = /Users/jvenerando/.config/zsh-config/jeffreytse/zsh-vi-mode
-	repo = /Users/jvenerando/.config/zsh-config/sindresorhus/pure
 [branch]
 	sort = -committerdate
 [rerere]
